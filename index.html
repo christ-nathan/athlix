@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="ATHLIX — Le réseau social mondial des athlètes. Connecte-toi, partage tes performances et trouve ta communauté sportive.">
+  <title>ATHLIX — One world. Every athlete.</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="ATHLIX accueil"><span class="brand-mark">A</span><span>ATHLIX<span class="brand-dot">.</span></span></a>
+      <div class="side-label">MENU</div>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#home" class="nav-link active" data-view="home"><span class="nav-icon">⌂</span><span>Accueil</span></a>
+        <a href="#explore" class="nav-link" data-view="explore"><span class="nav-icon">⌕</span><span>Explorer</span></a>
+        <a href="#messages" class="nav-link" data-view="messages"><span class="nav-icon">▱</span><span>Messages</span><span class="nav-badge">3</span></a>
+        <a href="#notifications" class="nav-link" data-view="notifications"><span class="nav-icon">♧</span><span>Activité</span><span class="live-dot"></span></a>
+      </nav>
+      <div class="side-label sports-label">TES SPORTS</div>
+      <div class="sports-list">
+        <button class="sport-chip selected" data-sport="Tous"><span>✦</span> Tous les sports</button>
+        <button class="sport-chip" data-sport="Football"><span>⚽</span> Football</button>
+        <button class="sport-chip" data-sport="Basketball"><span>🏀</span> Basketball</button>
+        <button class="sport-chip" data-sport="Athlétisme"><span>🏃</span> Athlétisme</button>
+        <button class="sport-chip" data-sport="Fitness"><span>🏋️</span> Fitness</button>
+        <button class="sport-chip" data-sport="Tennis"><span>🎾</span> Tennis</button>
+        <button class="sport-chip" data-sport="Natation"><span>🏊</span> Natation</button>
+        <button class="add-sport" id="addSport">＋ Ajouter un sport</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="premium-card"><div class="premium-icon">✦</div><strong>Passe au niveau supérieur</strong><p>Découvre ATHLIX Pro et fais rayonner ton talent.</p><button id="proButton">Découvrir Pro <span>↗</span></button></div>
+        <button class="profile-mini" id="profileButton"><img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="Photo de profil de Nathan"><span><strong>Nathan Carter</strong><small>Athlète · Football</small></span><b>•••</b></button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">A</span> ATHLIX<span class="brand-dot">.</span></div><div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Rechercher un athlète, un sport…" aria-label="Rechercher"><kbd>⌘ K</kbd></div><div class="top-actions"><button class="icon-button" id="themeButton" aria-label="Thème">◐</button><button class="icon-button notification-button" aria-label="Notifications">♧<i></i></button><button class="create-button" id="openComposer"><span>＋</span> Créer un post</button></div></header>
+      <div class="content-grid"><section class="feed-column">
+        <section class="welcome-row"><div><div class="eyebrow"><span class="pulse"></span> MARDI 09 DÉCEMBRE 2026</div><h1>Ton terrain.<br><em>Ta communauté.</em></h1><p>Les plus belles performances commencent ici.</p></div><div class="welcome-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><span>⚡</span><small>ATHLIX<br>WORLD</small></div></section>
+        <section class="stories-section"><div class="section-heading"><div><h2>Stories <span class="live-label">EN DIRECT</span></h2><p>Les moments du terrain, sans filtre.</p></div><button class="text-button" id="allStories">Tout voir <span>→</span></button></div><div class="stories-row" id="storiesRow"></div></section>
+        <div class="feed-toolbar"><div><h2>Le fil des athlètes</h2><p>Du talent en mouvement, partout dans le monde.</p></div><button class="filter-button" id="feedFilter">Pour toi <span>⌄</span></button></div>
+        <div class="category-tabs"><button class="category-tab active" data-filter="Tous">Pour toi</button><button class="category-tab" data-filter="Football">Football</button><button class="category-tab" data-filter="Basketball">Basketball</button><button class="category-tab" data-filter="Athlétisme">Athlétisme</button><button class="category-tab" data-filter="Fitness">Fitness</button></div>
+        <div class="posts" id="posts"></div>
+        <button class="load-more" id="loadMore">Tu es à jour <span>✦</span></button>
+      </section>
+      <aside class="right-column">
+        <section class="side-card trend-card"><div class="card-heading"><div><h3>En tendance</h3><p>La conversation du moment</p></div><button class="more-button" aria-label="Plus">•••</button></div><div class="trend-tag">#ATHLIXCHALLENGE</div><h4>7 jours. 7 défis.<br><em>Quel est ton meilleur score ?</em></h4><div class="trend-bottom"><div class="tiny-avatars"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=70&q=80" alt=""><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=70&q=80" alt=""><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=70&q=80" alt=""></div><span>+2,4k athlètes participent</span><button aria-label="Rejoindre">↗</button></div></section>
+        <section class="side-card people-card"><div class="card-heading"><div><h3>À découvrir</h3><p>Des athlètes à suivre</p></div><button class="more-button" aria-label="Voir tout">↗</button></div><div id="suggestions"></div><button class="see-all" id="seeAll">Voir tous les athlètes <span>→</span></button></section>
+        <section class="quote-card"><span class="quote-mark">“</span><blockquote>Le talent gagne des matchs, mais le travail d’équipe et l’intelligence gagnent des championnats.</blockquote><div class="quote-author"><span class="quote-line"></span> MICHAEL JORDAN</div></section>
+        <footer class="site-footer"><div><a href="#about">À propos</a><a href="#safety">Sécurité</a><a href="#privacy">Confidentialité</a></div><span>© 2026 ATHLIX · ONE WORLD. EVERY ATHLETE.</span></footer>
+      </aside></div>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Navigation mobile"><a href="#home" class="active" data-view="home"><span>⌂</span>Accueil</a><a href="#explore" data-view="explore"><span>⌕</span>Explorer</a><button id="mobileCreate" aria-label="Créer un post">＋</button><a href="#messages" data-view="messages"><span>▱</span>Messages</a><a href="#profile" data-view="profile"><span>◉</span>Profil</a></nav>
+
+  <div class="modal-backdrop" id="composerModal" role="dialog" aria-modal="true" aria-labelledby="composerTitle"><div class="modal composer-modal"><button class="modal-close" data-close="composerModal" aria-label="Fermer">×</button><div class="modal-kicker">PARTAGE TON MOMENT</div><h2 id="composerTitle">Fais vibrer le fil.</h2><p class="modal-subtitle">Une performance, un entraînement, une victoire — ta communauté est là.</p><div class="composer-user"><img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt=""><span><strong>Nathan Carter</strong><small>Profil public · Monde entier</small></span></div><textarea id="postText" placeholder="Qu'est-ce qui se passe sur ton terrain ?" maxlength="500"></textarea><div class="composer-options"><button id="photoOption">▧ <span>Photo / vidéo</span></button><label>Sport <select id="postSport"><option>Football</option><option>Basketball</option><option>Athlétisme</option><option>Fitness</option><option>Tennis</option><option>Natation</option></select></label></div><div class="upload-preview" id="uploadPreview"></div><div class="composer-footer"><span id="charCount">0 / 500</span><button class="publish-button" id="publishPost">Publier <span>↗</span></button></div></div></div>
+  <div class="modal-backdrop" id="storyModal" role="dialog" aria-modal="true" aria-label="Story"><div class="story-viewer"><button class="modal-close story-close" data-close="storyModal" aria-label="Fermer">×</button><div class="story-progress"><span></span></div><div class="story-user" id="storyUser"></div><div class="story-caption" id="storyCaption"></div><button class="story-next" id="storyNext" aria-label="Story suivante">›</button></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
